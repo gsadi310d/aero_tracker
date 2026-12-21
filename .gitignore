@@ -1,0 +1,37 @@
+# Виртуальные окружения
+venv/
+.venv/
+ENV/
+
+# Компилированный Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Логи и временные файлы
+logs/
+*.log
+tmp/
+
+# Секреты
+.env
+*.key
+*.pem
+*.crt
+
+# Артефакты сборки
+dist/
+build/
+*.egg-info/
+
+//# Тесты
+//.pytest_cache/
+//.coverage
+//htmlcov/
+

@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Общий путь кэша Poetry для всех ОС — Windows использует его тоже
+  POETRY_CACHE_DIR: .poetry-cache
+
+jobs:
+  test-lint-type:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+      fail-fast: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Poetry
+        run: pipx install poetry
+
+      - name: Cache Poetry dependencies
+        uses: actions/cache@v4
+        with:
+          path: .poetry-cache
+          key: poetry-${{ runner.os }}-py${{ matrix.python-version }}-${{ hashFiles('poetry.lock') }}
+
+      - name: Install dependencies
+        run: poetry install --no-interaction --extras dev
+
+      # Шаги синхронизированы с make check (Makefile) — при изменении проверок
+      # править и здесь, и в Makefile. На windows make недоступен, поэтому
+      # матричные джобы вызывают инструменты напрямую.
+      - name: Run pytest
+        run: poetry run pytest
+
+      - name: Run flake8
+        run: poetry run flake8 src tests
+
+      - name: Run isort check
+        run: poetry run isort --check-only src tests
+
+      - name: Run black check
+        run: poetry run black --check src tests
+
+      - name: Run mypy
+        run: poetry run mypy src
+
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pull-requests: write    # чтобы action мог постить комментарий в PR
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"    # самая свежая версия из матрицы
+
+      - name: Install Poetry
+        run: pipx install poetry
+
+      - name: Cache Poetry dependencies
+        uses: actions/cache@v4
+        with:
+          path: .poetry-cache
+          key: poetry-${{ runner.os }}-py3.14-${{ hashFiles('poetry.lock') }}
+
+      - name: Install dependencies
+        run: poetry install --no-interaction --extras dev
+
+      - name: Run pytest with coverage
+        shell: bash
+        run: |
+          poetry run pytest --junitxml=pytest.xml \
+                 --cov=src \
+                 --cov-fail-under=80 \
+                 --cov-report=term-missing:skip-covered | tee pytest-coverage.txt
+
+      - name: Coverage comment
+        if: ${{ !cancelled() }}
+        uses: MishaKav/pytest-coverage-comment@v1
+        with:
+          pytest-coverage-path: pytest-coverage.txt
+          junitxml-path: pytest.xml
