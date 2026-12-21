@@ -1,5 +1,5 @@
 [project]
-name = "my-new-project"
+name = "aero_tracker"
 version = "0.1.0"
 description = "Базовый проект для разработки"
 requires-python = ">=3.10"
