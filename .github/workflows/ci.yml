@@ -10,6 +10,10 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  pull-requests: write
+
 env:
   # Общий путь кэша Poetry для всех ОС — Windows использует его тоже
   POETRY_CACHE_DIR: .poetry-cache
