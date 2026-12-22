@@ -1,4 +1,4 @@
-from src.external_api.api import AeroplanesAPI
+from src.api import AeroplanesAPI
 
 
 def test_get_aeroplanes_with_mock(monkeypatch):
