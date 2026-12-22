@@ -26,6 +26,7 @@ class AeroplanesAPI(API):
         self.headers = {"User-Agent": "test-app/1.0"}
 
     def get_geo_coordinates(self, country: str) -> "list[float] | None":
+        """Запрашивает boundingbox страны у Nominatim."""
         params = {"country": country, "format": "json", "limit": 1}
         try:
             response = requests.get(
@@ -43,6 +44,7 @@ class AeroplanesAPI(API):
         return data[0].get("boundingbox")
 
     def get_aeroplanes(self, country: str) -> list:
+        """Запрашивает самолёты в границах страны у OpenSky."""
         coordinates = self.get_geo_coordinates(country)
         if coordinates is None:
             return []
