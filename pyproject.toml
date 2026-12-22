@@ -3,7 +3,7 @@ name = "aero_tracker"
 version = "0.1.0"
 description = "Базовый проект для разработки"
 requires-python = ">=3.10"
-dependencies = ["pytest (>=9.2.0,<10.0.0)", "pytest-cov (>=7.1.0,<8.0.0)", "isort (>=9.0.2,<10.0.0)", "black (<26)", "flake8 (<7.5)", "mypy (<1.20)"]
+dependencies = ["pytest (>=9.2.0,<10.0.0)", "pytest-cov (>=7.1.0,<8.0.0)", "isort (>=9.0.2,<10.0.0)", "black (<26)", "flake8 (<7.5)", "mypy (<1.20)", "requests (>=2.34.2,<3.0.0)"]
 
 [project.optional-dependencies]
 dev = [
