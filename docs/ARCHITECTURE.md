@@ -3,16 +3,25 @@
 ## Схема
 
 ```
-src/
-├── main.py          точка входа: argparse, setup_logging, код возврата
-├── constants.py     константы проекта
-├── utils/           переиспользуемые функции
-├── decorators/      логирование вызовов, retry
-├── generators/      генераторы данных (dataclass + seed)
-├── external_api/    обёртки над внешними API
-└── log_config/      единая точка настройки логирования
-
-tests/               pytest: conftest + по папке на модуль
+aero_tracker/
+├── src/
+│   ├── __init__.py
+│   ├── api.py            # абстрактный API + AeroplanesAPI
+│   ├── aeroplane.py      # класс Aeroplane
+│   ├── saver.py          # абстрактный Saver + JSONSaver
+│   ├── utils.py          # фильтрация, сортировка, вывод
+│   └── main.py           # user_interaction
+├── tests/
+│   ├── __init__.py
+│   ├── conftest.py
+│   ├── test_api.py
+│   ├── test_aeroplane.py
+│   ├── test_saver.py
+│   ├── test_utils.py
+│   └── test_main.py
+├── data/                 # здесь появится aeroplanes.json
+├── pyproject.toml
+└── Makefile
 ```
 
 ## Таблица модулей
