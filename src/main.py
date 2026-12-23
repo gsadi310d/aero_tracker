@@ -1,6 +1,7 @@
 """Точка входа: взаимодействие с пользователем."""
-from src.api import AeroplanesAPI
+
 from src.aeroplane import Aeroplane
+from src.api import AeroplanesAPI
 from src.saver import JSONSaver
 from src.utils import (
     filter_aeroplanes,

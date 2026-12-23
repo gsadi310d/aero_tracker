@@ -3,7 +3,9 @@ from src.api import AeroplanesAPI
 
 def test_get_aeroplanes_with_mock(monkeypatch):
     class FakeResponse:
-        def raise_for_status(self): pass
+        def raise_for_status(self):
+            pass
+
         def json(self):
             return {"time": 1710000000, "states": [["ABC123", "Kanada", None, None, ...]]}
 

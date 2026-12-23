@@ -1,7 +1,7 @@
 """Классы хранилища: абстрактный Saver и JSONSaver."""
-from abc import ABC, abstractmethod
 
 import json
+from abc import ABC, abstractmethod
 
 
 class Saver(ABC):
@@ -68,9 +68,7 @@ class JSONSaver(Saver):
 
     def delete_aeroplane(self, aeroplane) -> None:
         """Удаляет самолёт по-позывному."""
-        callsign = (
-            aeroplane.callsign if hasattr(aeroplane, "callsign") else aeroplane.get("callsign")
-        )
+        callsign = aeroplane.callsign if hasattr(aeroplane, "callsign") else aeroplane.get("callsign")
         before = len(self.__aeroplanes)
         self.__aeroplanes = [item for item in self.__aeroplanes if item.get("callsign") != callsign]
         if len(self.__aeroplanes) != before:

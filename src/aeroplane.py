@@ -1,4 +1,5 @@
 """Класс самолёта с валидацией и сравнением."""
+
 from __future__ import annotations
 
 
@@ -89,11 +90,7 @@ class Aeroplane:
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Aeroplane):
             return NotImplemented
-        return (
-            self.altitude == other.altitude
-            and self.velocity == other.velocity
-            and self.callsign == other.callsign
-        )
+        return self.altitude == other.altitude and self.velocity == other.velocity and self.callsign == other.callsign
 
     def __lt__(self, other: "Aeroplane") -> bool:
         if not isinstance(other, Aeroplane):
@@ -111,8 +108,7 @@ class Aeroplane:
 
     def __str__(self) -> str:
         return (
-            f"{self.callsign} ({self.country}) — скорость: {self.velocity:.1f} м/с, "
-            f"высота: {self.altitude:.1f} м"
+            f"{self.callsign} ({self.country}) — скорость: {self.velocity:.1f} м/с, " f"высота: {self.altitude:.1f} м"
         )
 
     def to_dict(self) -> dict:
