@@ -28,9 +28,8 @@ aero_tracker/
 │   ├── constants.py      # общие константы (URL, таймауты)
 │   ├── saver.py          # абстрактный Saver + JSONSaver
 │   ├── utils.py          # фильтрация, сортировка, вывод
-│   ├── main.py           # user_interaction
-│   ├── decorators/       # декоратор логирования вызовов
-│   └── log_config/       # настройка логирования
+│   └── main.py           # user_interaction
+│
 ├── tests/
 │   ├── __init__.py
 │   ├── conftest.py
@@ -38,9 +37,8 @@ aero_tracker/
 │   ├── test_aeroplane.py
 │   ├── test_saver.py
 │   ├── test_utils.py
-│   ├── test_main.py
-│   ├── test_decorators/
-│   └── test_log_config/
+│   └── test_main.py
+│
 ├── docs/
 │   └── ARCHITECTURE.md
 ├── data/                 # здесь появится aeroplanes.json
@@ -50,16 +48,14 @@ aero_tracker/
 
 ## Таблица модулей
 
-| Модуль       | Ответственность                                | Зависимости        |
-|--------------|------------------------------------------------|--------------------|
-| main         | CLI-сценарий, сборка и запуск                  | utils, log_config  |
-| utils        | чистые функции: фильтрация, сортировка, вывод  | aeroplane          |
-| api          | абстрактный API, коннектор Nominatim/OpenSky   | constants          |
-| aeroplane    | модель самолёта с валидацией                   | api                |
-| saver        | абстрактное хранилище, JSONSaver               | aeroplane          |
-| constants    | URL и параметры подключения                    | —                  |
-| decorators   | декоратор логирования вызовов                  | log_config         |
-| log_config   | настройка логирования                          | —                  |
+| Модуль       | Ответственность                                | Зависимости |
+|--------------|------------------------------------------------|-------------|
+| main         | CLI-сценарий, сборка и запуск                  | utils       |
+| utils        | чистые функции: фильтрация, сортировка, вывод  | aeroplane   |
+| api          | абстрактный API, коннектор Nominatim/OpenSky   | constants   |
+| aeroplane    | модель самолёта с валидацией                   | api         |
+| saver        | абстрактное хранилище, JSONSaver               | aeroplane   |
+| constants    | URL и параметры подключения                    | —           |
 
 ## Компоненты
 
@@ -86,4 +82,3 @@ aero_tracker/
 ## Принципы
 
 - Код в `src/`, тесты в `tests/`, импорт через пакет (`from src.utils import ...`).
-- Логи — через `log_config`, а не `print`.

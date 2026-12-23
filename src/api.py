@@ -7,6 +7,8 @@ from typing import Any
 
 import requests
 
+from src.constants import NOMINATIM_URL, OPENSKY_URL
+
 
 class API(ABC):
     """Абстрактный класс для работы с внешними API-сервисами."""
@@ -24,8 +26,8 @@ class AeroplanesAPI(API):
     """Получает координаты стран и самолёты из внешних сервисов."""
 
     def __init__(self) -> None:
-        self.openstreetmap_url = "https://nominatim.openstreetmap.org/search"
-        self.opensky_url = "https://opensky-network.org/api/states/all"
+        self.openstreetmap_url = NOMINATIM_URL
+        self.opensky_url = OPENSKY_URL
         self.timeout = 10
         self.max_retries = 3
         self.headers = {"User-Agent": "test-app/1.0"}
