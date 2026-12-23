@@ -48,7 +48,7 @@ def user_interaction() -> None:
         else:
             print("Топ не показан: число должно быть положительным")
 
-    filter_words = input("Введите названия стран для фильтрации (через запятую): ")
+    filter_words = input("Введите названия стран (на англ., через запятую): ")
     print("\nСамолёты по стране регистрации:")
     print_aeroplanes(filter_aeroplanes(aeroplanes, filter_words))
 

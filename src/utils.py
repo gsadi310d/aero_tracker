@@ -7,11 +7,11 @@ def sort_aeroplanes_ascending(aeroplanes: list) -> list:
 
 
 def filter_aeroplanes(aeroplanes: list, filter_words: str) -> list:
-    """Фильтрует по стране регистрации (регистронезависимо, через запятую)."""
+    """Фильтрует по стране регистрации (регистронезависимо, по подстроке)."""
     if not filter_words or not filter_words.strip():
         return list(aeroplanes)
     words = [word.strip().lower() for word in filter_words.split(",") if word.strip()]
-    return [plane for plane in aeroplanes if plane.country.lower() in words]
+    return [plane for plane in aeroplanes if any(word in plane.country.lower() for word in words)]
 
 
 def get_aeroplanes_by_altitude(aeroplanes: list, min_altitude: float, max_altitude: float) -> list:

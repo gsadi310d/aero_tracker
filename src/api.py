@@ -30,11 +30,11 @@ class AeroplanesAPI(API):
         self.opensky_url = OPENSKY_URL
         self.timeout = 10
         self.max_retries = 3
-        self.headers = {"User-Agent": "aero_tracker/1.0 (курсовой проект)"}
+        self.headers = {"User-Agent": "aero_tracker/1.0 (student course project)"}
 
     def get_geo_coordinates(self, country: str) -> "list[str] | None":
         """Запрашивает boundingbox страны у Nominatim."""
-        params: dict[str, str] = {"country": country, "format": "json", "limit": "1"}
+        params: dict[str, str] = {"q": country, "format": "jsonv2", "limit": "1"}
         data = self.__request(self.openstreetmap_url, params=params, headers=self.headers)
         if not isinstance(data, list) or not data:
             return None
@@ -57,7 +57,7 @@ class AeroplanesAPI(API):
             "lomin": coordinates[2],
             "lomax": coordinates[3],
         }
-        data = self.__request(self.opensky_url, params=params)
+        data = self.__request(self.opensky_url, params=params, headers=self.headers)
         if not isinstance(data, dict):
             return []
         states = data.get("states")
