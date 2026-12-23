@@ -35,4 +35,8 @@ build/
 //.coverage
 //htmlcov/
 
+<<<<<<< HEAD
 data/
+=======
+.coverage
+>>>>>>> main
