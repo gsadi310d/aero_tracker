@@ -1,6 +1,71 @@
+"""Общие фикстуры и данные для тестов."""
+
 import pytest
 
 
 @pytest.fixture
-def sample_numbers() -> list[int]:
-    return [1, 2, 3, 4, 5]
+def sample_states():
+    """Пример ответа OpenSky в формате states (с None-полями, как в реальном API)."""
+    return [
+        [
+            "a4cf18",
+            "UAL1621",
+            "United States",
+            None,
+            1700000000,
+            -112.01,
+            33.43,
+            8000.0,
+            False,
+            268.79,
+            55.0,
+            -6.5,
+            None,
+            8247.0,
+            None,
+            False,
+            0,
+            0,
+        ],
+        [
+            "c0ffee",
+            "RCAF01",
+            "Canada",
+            None,
+            1700000000,
+            -75.0,
+            45.0,
+            11000.0,
+            False,
+            230.0,
+            90.0,
+            0.0,
+            None,
+            11582.0,
+            None,
+            False,
+            0,
+            0,
+        ],
+        [
+            "deadbe",
+            None,
+            "Unknown",
+            None,
+            1700000000,
+            2.0,
+            48.0,
+            None,
+            True,
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            False,
+            0,
+            0,
+        ],
+        "сломанная строка",
+    ]
