@@ -2,8 +2,22 @@
 
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
 
-class Aeroplane:
+
+class BaseAeroplane(ABC):
+    """Абстрактный интерфейс летательного аппарата."""
+
+    @abstractmethod
+    def to_dict(self) -> dict:
+        """Словарь объекта для хранилища."""
+
+    @abstractmethod
+    def __str__(self) -> str:
+        """Человекочитаемое описание."""
+
+
+class Aeroplane(BaseAeroplane):
     """Самолёт: позывной, страна регистрации, скорость, высота, вертикальная скорость, на земле."""
 
     def __init__(

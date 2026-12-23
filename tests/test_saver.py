@@ -61,3 +61,21 @@ def test_corrupt_file(tmp_path):
 def test_stub_methods(saver):
     saver.connect()
     saver.create_table()
+
+
+def test_file_not_list(tmp_path):
+    bad = tmp_path / "not_list.json"
+    bad.write_text('{"time": 1}', encoding="utf-8")
+    saver = JSONSaver(filename=str(bad))
+    assert saver.get_aeroplanes_by_criteria() == []
+
+
+def test_save_oserror(saver, monkeypatch, capsys):
+    plane = Aeroplane("UAL1621", "United States", 268.79, 8247.0)
+
+    def raise_oserror(*a, **kw):
+        raise OSError("диск переполнен")
+
+    monkeypatch.setattr("src.saver.json.dump", raise_oserror)
+    saver.add_aeroplane(plane)
+    assert "Не удалось сохранить" in capsys.readouterr().out

@@ -56,10 +56,12 @@ def test_get_aeroplanes_unknown_country(monkeypatch):
 
 
 def test_get_aeroplanes_states_none(monkeypatch):
-    monkeypatch.setattr(
-        "src.api.requests.get",
-        lambda *a, **kw: FakeResponse({"time": 1700000000, "states": None}),
-    )
+    def fake_get(url, params=None, headers=None, timeout=None):
+        if "nominatim" in url:
+            return FakeResponse([{"boundingbox": ["40", "50", "-80", "-70"]}])
+        return FakeResponse({"time": 1700000000, "states": None})
+
+    monkeypatch.setattr("src.api.requests.get", fake_get)
     assert AeroplanesAPI().get_aeroplanes("Canada") == []
 
 
@@ -80,3 +82,23 @@ def test_abstract_class_cannot_be_instantiated():
 
     with pytest.raises(TypeError):
         API()  # type: ignore[abstract]
+
+
+def test_geo_boundingbox_not_list(monkeypatch):
+    monkeypatch.setattr("src.api.requests.get", lambda *a, **kw: FakeResponse([{"name": "Страна"}]))
+    assert AeroplanesAPI().get_geo_coordinates("Canada") is None
+
+
+def test_geo_item_not_dict(monkeypatch):
+    monkeypatch.setattr("src.api.requests.get", lambda *a, **kw: FakeResponse([42]))
+    assert AeroplanesAPI().get_geo_coordinates("Canada") is None
+
+
+def test_get_aeroplanes_opensky_not_dict(monkeypatch):
+    def fake_get(url, params=None, headers=None, timeout=None):
+        if "nominatim" in url:
+            return FakeResponse([{"boundingbox": ["40", "50", "-80", "-70"]}])
+        return FakeResponse(["не словарь"])
+
+    monkeypatch.setattr("src.api.requests.get", fake_get)
+    assert AeroplanesAPI().get_aeroplanes("Canada") == []

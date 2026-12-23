@@ -84,3 +84,15 @@ def test_cast_to_object_list(sample_states):
 
 def test_cast_to_object_list_empty():
     assert Aeroplane.cast_to_object_list([]) == []
+
+
+def test_compare_with_stranger_type(plane_fast):
+    with pytest.raises(TypeError):
+        plane_fast < "не самолёт"
+    with pytest.raises(TypeError):
+        plane_fast > 42
+
+
+def test_wrong_country_type():
+    with pytest.raises(TypeError):
+        Aeroplane("ABC", ["США"], 100.0, 1000.0)

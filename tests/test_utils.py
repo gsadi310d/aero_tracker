@@ -9,6 +9,7 @@ from src.utils import (
     get_top_aeroplanes,
     print_aeroplanes,
     sort_aeroplanes,
+    sort_aeroplanes_ascending,
 )
 
 
@@ -60,3 +61,8 @@ def test_print_planes(capsys, planes):
     print_aeroplanes(planes)
     out = capsys.readouterr().out
     assert "A1" in out and "1." in out
+
+
+def test_sort_asc(planes):
+    sorted_asc = sort_aeroplanes_ascending(planes)
+    assert [p.callsign for p in sorted_asc] == ["A1", "C3", "B2"]

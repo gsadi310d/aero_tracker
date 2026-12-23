@@ -79,4 +79,4 @@ class AeroplanesAPI(API):
                 if attempt == self.max_retries:
                     return None
                 time.sleep(random.uniform(0.5, 1.5) * attempt)
-        return None
+        return None  # pragma: no cover - цикл всегда завершается внутри

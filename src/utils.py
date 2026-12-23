@@ -1,6 +1,11 @@
 """Функции фильтрации, сортировки и вывода самолётов."""
 
 
+def sort_aeroplanes_ascending(aeroplanes: list) -> list:
+    """Сортировка по высоте по возрастанию (ASC) — расширение, не изменение."""
+    return sorted(aeroplanes)
+
+
 def filter_aeroplanes(aeroplanes: list, filter_words: str) -> list:
     """Фильтрует по стране регистрации (регистронезависимо, через запятую)."""
     if not filter_words or not filter_words.strip():

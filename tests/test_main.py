@@ -104,3 +104,16 @@ def test_altitude_range_wrong_format(monkeypatch, capsys, tmp_path, states):
     inputs = ["Canada", "2", "", "ноль, двенадцать"]
     run_interaction(monkeypatch, inputs, states, tmp_path)
     assert "нужен формат" in capsys.readouterr().out
+
+
+def test_no_planes_after_cast(monkeypatch, capsys, tmp_path):
+    # states есть, но все строки невалидны — в объекты не превращается никто
+    broken_states = [["x"], 42]
+    run_interaction(monkeypatch, ["Canada"], broken_states, tmp_path)
+    assert "нет самолётов" in capsys.readouterr().out
+
+
+def test_top_zero(monkeypatch, capsys, tmp_path, states):
+    inputs = ["Canada", "0", "", ""]
+    run_interaction(monkeypatch, inputs, states, tmp_path)
+    assert "должно быть положительным" in capsys.readouterr().out

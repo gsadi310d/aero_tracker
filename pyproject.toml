@@ -20,7 +20,9 @@ package-mode = false
 
 [tool.coverage.report]
 exclude_lines = [
+    "pragma: no cover",
     "if __name__ == .__main__.:",
+    "else:  # pragma: no cover",
 ]
 
 [tool.pytest.ini_options]
