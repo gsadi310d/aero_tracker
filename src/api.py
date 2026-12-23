@@ -30,7 +30,7 @@ class AeroplanesAPI(API):
         self.opensky_url = OPENSKY_URL
         self.timeout = 10
         self.max_retries = 3
-        self.headers = {"User-Agent": "test-app/1.0"}
+        self.headers = {"User-Agent": "aero_tracker/1.0 (курсовой проект)"}
 
     def get_geo_coordinates(self, country: str) -> "list[str] | None":
         """Запрашивает boundingbox страны у Nominatim."""
@@ -77,8 +77,18 @@ class AeroplanesAPI(API):
                 response = requests.get(url, params=params, headers=headers, timeout=self.timeout)
                 response.raise_for_status()
                 return response.json()
-            except (requests.RequestException, ValueError):
+            except (requests.RequestException, ValueError) as exc:
                 if attempt == self.max_retries:
                     return None
-                time.sleep(random.uniform(0.5, 1.5) * attempt)
+                pause = random.uniform(0.5, 1.5) * attempt
+                if (
+                    isinstance(exc, requests.HTTPError)
+                    and exc.response is not None
+                    and exc.response.status_code == 429
+                ):
+                    retry_after = exc.response.headers.get("Retry-After", "")
+                    if retry_after.isdigit():
+                        pause = min(float(retry_after), self.timeout * 2)
+                time.sleep(pause)
+
         return None  # pragma: no cover - цикл всегда завершается внутри

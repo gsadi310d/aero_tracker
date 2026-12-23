@@ -17,6 +17,20 @@ class FakeResponse:
         return self._payload
 
 
+class FakeResponse429:
+    """Ответ с 429 и заголовком Retry-After."""
+
+    def __init__(self) -> None:
+        self.status_code = 429
+        self.headers = {"Retry-After": "2"}
+
+    def raise_for_status(self) -> None:
+        raise requests.HTTPError("429 Too Many Requests", response=self)
+
+    def json(self) -> dict:
+        return {}
+
+
 def test_get_geo_coordinates(monkeypatch):
     monkeypatch.setattr(
         "src.api.requests.get",
@@ -102,3 +116,26 @@ def test_get_aeroplanes_opensky_not_dict(monkeypatch):
 
     monkeypatch.setattr("src.api.requests.get", fake_get)
     assert AeroplanesAPI().get_aeroplanes("Canada") == []
+
+
+def test_request_respects_retry_after(monkeypatch, capsys):
+    api = AeroplanesAPI()
+    calls = []
+
+    def fake_sleep(seconds):
+        calls.append(seconds)
+
+    monkeypatch.setattr("src.api.time.sleep", fake_sleep)
+
+    def fake_get(url, params=None, headers=None, timeout=None):
+        if len(calls) == 0:
+            return FakeResponse429()
+        return FakeResponse([])
+
+    monkeypatch.setattr("src.api.requests.get", fake_get)
+
+    result = api.get_aeroplanes("Canada")
+
+    assert result == []
+    # пауза взята из Retry-After, а не из джиттера (джиттер даёт < 1.5)
+    assert calls[0] == 2
